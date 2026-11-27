@@ -48,7 +48,7 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         var config = new CorsConfiguration();
 //        config.setAllowedOrigins(List.of("http://localhost:5173"));
-        config.setAllowedOrigins(List.of("http://localhost:5173", "http://localhost:5174", "https://pocket-health-frontend.vercel.app"));
+        config.setAllowedOrigins(List.of("http://localhost:5173", "https://pocket-health-frontend-6i18.vercel.app/" ,"http://localhost:5174", "https://pocket-health-frontend.vercel.app"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
