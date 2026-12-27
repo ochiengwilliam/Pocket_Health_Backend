@@ -26,7 +26,8 @@ public class SecurityConfig {
 
     /** Origins allowed to call the API and to open the consultation WebSocket. */
     public static final List<String> ALLOWED_ORIGINS =
-            List.of("http://localhost:5173", "http://localhost:5174",  "*", "https://pocket-health-frontend-wfrh.vercel.app", "https://pocket-health-frontend.vercel.app");
+//            List.of("http://localhost:5173", "http://localhost:5174", "https://pocket-health-frontend-wfrh.vercel.app", "https://pocket-health-frontend.vercel.app");
+            List.of("*");
 
     private final JwtAuthFilter jwtAuthFilter;
 
