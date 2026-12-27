@@ -41,7 +41,6 @@
 ## Start Spring Boot
 #ENTRYPOINT ["java", "-jar", "app.jar"]
 
-```dockerfile
 # =========================================================
 # BUILD STAGE
 # =========================================================
@@ -85,4 +84,3 @@ EXPOSE 8080
 
 # Start Spring Boot
 ENTRYPOINT ["java", "-jar", "app.jar"]
-```
