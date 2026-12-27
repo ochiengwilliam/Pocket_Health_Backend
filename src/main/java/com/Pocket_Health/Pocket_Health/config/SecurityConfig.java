@@ -4,6 +4,7 @@ import com.Pocket_Health.Pocket_Health.security.JwtAuthFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -25,7 +26,7 @@ public class SecurityConfig {
 
     /** Origins allowed to call the API and to open the consultation WebSocket. */
     public static final List<String> ALLOWED_ORIGINS =
-            List.of("http://localhost:5173", "http://localhost:5174", "https://pocket-health-frontend-wfrh.vercel.app", "https://pocket-health-frontend.vercel.app");
+            List.of("http://localhost:5173", "http://localhost:5174",  "*", "https://pocket-health-frontend-wfrh.vercel.app", "https://pocket-health-frontend.vercel.app");
 
     private final JwtAuthFilter jwtAuthFilter;
 
@@ -35,11 +36,11 @@ public class SecurityConfig {
             .csrf(AbstractHttpConfigurer::disable)
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth/**").permitAll()
-                // Authenticated by a one-time ticket during the handshake (see WebSocketConfig)
-                .requestMatchers("/ws/consultations").permitAll()
-                .anyRequest().authenticated()
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers("/api/v1/auth/**", "/auth/**").permitAll()
+                        .requestMatchers("/ws/consultations").permitAll()
+                        .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
