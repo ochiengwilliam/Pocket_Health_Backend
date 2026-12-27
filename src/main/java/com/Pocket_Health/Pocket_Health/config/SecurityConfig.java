@@ -1,3 +1,4 @@
+
 package com.Pocket_Health.Pocket_Health.config;
 
 import com.Pocket_Health.Pocket_Health.security.JwtAuthFilter;
@@ -24,26 +25,25 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SecurityConfig {
 
-    /** Origins allowed to call the API and to open the consultation WebSocket. */
-    public static final List<String> ALLOWED_ORIGINS =
-//            List.of("http://localhost:5173", "http://localhost:5174", "https://pocket-health-frontend-wfrh.vercel.app", "https://pocket-health-frontend.vercel.app");
-            List.of("*");
+    // DEMO ONLY: Allow requests from any origin.
+    public static final List<String> ALLOWED_ORIGINS = List.of("*");
 
     private final JwtAuthFilter jwtAuthFilter;
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(AbstractHttpConfigurer::disable)
-            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-            .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .csrf(AbstractHttpConfigurer::disable)
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/v1/auth/**", "/auth/**").permitAll()
                         .requestMatchers("/ws/consultations").permitAll()
                         .anyRequest().authenticated()
-            )
-            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+                )
+                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+
         return http.build();
     }
 
@@ -55,12 +55,18 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         var config = new CorsConfiguration();
-        config.setAllowedOrigins(ALLOWED_ORIGINS);
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+
+        // Use patterns rather than allowedOrigins for wildcard support.
+        config.setAllowedOriginPatterns(ALLOWED_ORIGINS);
+        config.setAllowedMethods(List.of(
+                "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"
+        ));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
+
         var source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
+
         return source;
     }
 }
